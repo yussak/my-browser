@@ -49,9 +49,18 @@ QEMU 上での画面表示と実際のページ遷移は、下記の手順で確
 
 ## 2. 開発基盤を整える（v0.2.0 案）
 
-- [ ] [README](../README.md) に目的、対応機能と制限、環境構築、起動・テスト手順を書く。書籍の出典と独自拡張の範囲を明記する。
-- [ ] README から [実装ガイド](my-browser.html)、[構成図](architecture.svg)、[ページ遷移の流れ](navigation.svg) を参照できるようにする。
-- [ ] `Cargo.toml` の `default-rn` を `default-run` に直し、プロジェクトの説明を追加する。
+- [x] [README](../README.md) に目的、対応機能と制限、環境構築、起動・テスト手順を書く。書籍の出典と独自拡張の範囲を明記する。
+- [x] README から [実装ガイド](my-browser.html)、[構成図](architecture.svg)、[ページ遷移の流れ](navigation.svg) を参照できるようにする。
+- [x] `Cargo.toml` の `default-rn` を `default-run` に直し、プロジェクトの説明を追加する。
+- [x] Cargo の共通設定と共有依存を集約し、4クレートの公開を無効にする。
+- [x] `.gitignore` に生成物と OS 固有ファイルを追加する。
+- [x] [変更履歴](../CHANGELOG.md) に書籍完了時点と独自変更を記録する。
+- [x] [開発ガイド](../AGENTS.md) に各クレートの役割と確認手順をまとめる。
+
+### 次の作業
+
+- [ ] Makefile のテストと起動コマンドを整理する。
+- [ ] サンプルと画像の配置を整理し、リンクと起動手順を更新する。
 - [ ] `run_on_wasabi.sh` の起動時の自動 pull をやめ、Wasabi OS と `Cargo.lock` 内の noli のコミットを揃える。新規 clone 直後でも起動できることを確認する。
 - [ ] サンプル3ページの描画内容、JavaScript 実行結果、リンクのクリック判定を `saba_core` の回帰テストに追加する。
 - [ ] GitHub Actions で PR ごとにコアのテストと Wasabi 向けビルドを実行する。

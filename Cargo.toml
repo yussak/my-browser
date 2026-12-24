@@ -1,9 +1,25 @@
-workspace = { members = [ "net/wasabi","saba_core", "ui/wasabi"] }
+[workspace]
+members = ["saba_core", "net/wasabi", "ui/wasabi"]
+resolver = "2"
+
+[workspace.package]
+edition = "2021"
+repository = "https://github.com/yussak/my-browser"
+publish = false
+
+[workspace.dependencies]
+saba_core = { path = "saba_core" }
+noli = { git = "https://github.com/hikalium/wasabi.git", branch = "for_saba" }
+
 [package]
 name = "saba"
 version = "0.1.0"
-edition = "2021"
-default-rn = "saba"
+edition.workspace = true
+repository.workspace = true
+publish.workspace = true
+description = "An experimental web browser for Wasabi OS written in Rust"
+readme = "README.md"
+default-run = "saba"
 
 [features]
 default = ["wasabi"]
@@ -15,7 +31,7 @@ path = "src/main.rs"
 required-features = ["wasabi"]
 
 [dependencies]
-saba_core = {path = "./saba_core"}
-net_wasabi = {path="./net/wasabi", optional=true}
-ui_wasabi = { path = "./ui/wasabi", optional = true }
-noli = { git = "https://github.com/hikalium/wasabi.git", branch = "for_saba", optional = true }
+saba_core.workspace = true
+net_wasabi = { path = "net/wasabi", optional = true }
+ui_wasabi = { path = "ui/wasabi", optional = true }
+noli = { workspace = true, optional = true }
